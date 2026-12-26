@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 años con mi Corchín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #1b111d;
+      --surface: #29192c;
+      --surface-2: #352139;
+      --ink: #f7efe8;
+      --muted: #cbb7c4;
+      --accent: #e6b87d;
+      --accent-2: #d47a6a;
+      --border: rgba(230, 184, 125, 0.22);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-theme="bosque"] {
+      --bg: #111c18;
+      --surface: #192923;
+      --surface-2: #22362f;
+      --ink: #eff6f2;
+      --muted: #b6c9c0;
+      --accent: #d8b36a;
+      --accent-2: #76a68d;
+      --border: rgba(216, 179, 106, 0.22);
+    }
+
+    body[data-theme="atardecer"] {
+      --bg: #221412;
+      --surface: #331e1a;
+      --surface-2: #422722;
+      --ink: #fdf2ec;
+      --muted: #dfc3b7;
+      --accent: #f0a868;
+      --accent-2: #d96b52;
+      --border: rgba(240, 168, 104, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    section[id], main[id], header[id] { scroll-margin-top: 84px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(27, 17, 29, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; font-size: 0.88rem; }
+    .topbar a { color: var(--muted); text-decoration: none; }
+    .topbar a:hover { color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    select, button, input[type="url"], input[type="text"], textarea {
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    button { cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease; }
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1b111d;
+      font-weight: 600;
+      border: none;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .hero {
+      min-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.5rem;
+      background: radial-gradient(circle at 50% 15%, rgba(230, 184, 125, 0.14), transparent 55%), var(--bg);
+    }
+
+    .eyebrow { letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.82rem; color: var(--accent); margin-bottom: 0.9rem; }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.05; margin-bottom: 1rem; }
+    .hero p.subtitle { max-width: 580px; color: var(--muted); margin-bottom: 2rem; }
+
+    .counter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-bottom: 2.2rem; }
+    .counter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem 1.2rem;
+      min-width: 92px;
+      box-shadow: var(--shadow);
+    }
+    .counter-box span { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.05; }
+    .counter-box small { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    .music-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 20px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .music-meta h3 { font-size: 1.65rem; color: var(--accent); margin-bottom: 0.25rem; }
+    .music-meta p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.75rem; }
+    .spotify-embed-wrap iframe { width: 100%; height: 152px; border: none; border-radius: 12px; background: var(--surface-2); }
+
+    .letter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 20px;
+      padding: clamp(1.8rem, 5vw, 3.2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1.15rem; }
+    .letter-card h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--accent); }
+    .letter-body p { margin-bottom: 1.1rem; font-size: 1.02rem; }
+    .letter-signature { margin-top: 1.6rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; color: var(--accent); }
+
+    .edit-panel { margin-top: 1rem; padding: 1rem; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: none; }
+    .edit-panel.open { display: block; }
+    .edit-panel textarea { width: 100%; min-height: 200px; margin-bottom: 0.75rem; }
+    .edit-grid { display: grid; gap: 0.65rem; margin-bottom: 0.75rem; }
+    .edit-grid textarea { min-height: 110px; width: 100%; }
+
+    .section-title { text-align: center; margin-bottom: 2.2rem; }
+    .section-title h2 { font-size: clamp(2.2rem, 4.5vw, 3.3rem); color: var(--accent); }
+
+    .year-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(1.4rem, 4vw, 2.2rem);
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .year-label { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 0.35rem; }
+    .year-block h3 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .year-text { color: var(--muted); margin-bottom: 1.4rem; white-space: pre-line; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+    .photo-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 0.65rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .photo-slot { width: 100%; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: rgba(0, 0, 0, 0.28); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .photo-placeholder { color: var(--muted); font-size: 0.84rem; text-align: center; padding: 1rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .photo-caption { width: 100%; font-size: 0.85rem; }
+    .photo-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.45rem; align-items: center; }
+    .upload-label { font-size: 0.78rem; padding: 0.35rem 0.65rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .upload-label input { display: none; }
+
+    .qr-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; align-items: center; box-shadow: var(--shadow); }
+    .qr-canvas-wrap { background: #fff; padding: 1rem; border-radius: 16px; width: fit-content; margin: 0 auto; }
+
+    footer { text-align: center; padding: 3rem 1.5rem 4rem; border-top: 1px solid var(--border); color: var(--muted); }
+    footer h2 { color: var(--accent); font-size: 2.3rem; margin-bottom: 0.5rem; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 200; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 85vh; border-radius: 12px; }
+
+    .status-note { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-links">
+      <a href="#musica">Música</a>
+      <a href="#carta">Carta</a>
+      <a href="#recorrido">5 años</a>
+      <a href="#qr">Código QR</a>
+    </div>
+    <div class="controls">
+      <select id="themeSelect" aria-label="Cambiar paleta">
+        <option value="berenjena">Berenjena &amp; Champán</option>
+        <option value="bosque">Bosque &amp; Latón</option>
+        <option value="atardecer">Atardecer Serrano</option>
+      </select>
+      <button type="button" id="toggleLetterEdit">Editar carta</button>
+      <button type="button" id="exportJsonBtn">Exportar JSON</button>
+      <label class="upload-label">Importar JSON<input type="file" id="importJsonInput" accept="application/json" /></label>
+      <button type="button" id="resetData">Restablecer</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">25 de diciembre de 2021 · 03:00 AM</p>
+    <h1>5 años con vos,<br>mi Corchín</h1>
+    <p class="subtitle">Desde esa madrugada en que te pedí ser mi novia hasta todo lo que fuimos construyendo juntos.</p>
+    <div class="counter">
+      <div class="counter-box"><span id="days">0</span><small>Días</small></div>
+      <div class="counter-box"><span id="hours">0</span><small>Horas</small></div>
+      <div class="counter-box"><span id="minutes">0</span><small>Min</small></div>
+      <div class="counter-box"><span id="seconds">0</span><small>Seg</small></div>
+    </div>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
+      <a href="#carta" class="btn-primary">Leer la carta</a>
+      <a href="#musica" class="btn-primary" style="background:var(--surface-2); color:var(--accent); border:1px solid var(--border);">Escuchar el tema ♪</a>
+    </div>
+  </header>
+
+  <section class="container" id="musica" style="padding-bottom:1rem;">
+    <div class="music-card">
+      <div class="music-meta">
+        <p class="eyebrow" style="margin-bottom:0.2rem;">Banda sonora</p>
+        <h3>Cosita Linda — Justin Quiles &amp; Elena Rose</h3>
+        <p>Esta canción me viene gustando mucho y me hace acordar a vos. Si querés leer con música, clickeá en play o abrila en Spotify.</p>
+        <a class="btn-primary" style="padding:0.5rem 1.1rem; font-size:0.85rem;" href="https://open.spotify.com/intl-es/track/1fDjHyaZnNCPo9QsuFdQVO" target="_blank" rel="noopener noreferrer">Abrir en Spotify</a>
+      </div>
+      <div class="spotify-embed-wrap">
+        <iframe src="https://open.spotify.com/embed/track/1fDjHyaZnNCPo9QsuFdQVO?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Cosita Linda en Spotify"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="carta">
+    <article class="letter-card">
+      <div class="card-head">
+        <h2>Para Anita, mi Corchín</h2>
+        <button type="button" class="btn-ghost" id="toggleLetterEditInline">Editar carta</button>
+      </div>
+      <div class="letter-body" id="letterDisplay"></div>
+      <div class="letter-signature">— Con todo mi amor, siempre.</div>
+      <div class="edit-panel" id="letterEditPanel">
+        <textarea id="letterTextarea"></textarea>
+        <button type="button" class="btn-primary" id="saveLetterBtn">Guardar carta</button>
+      </div>
+    </article>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="#recorrido" id="goRecorridoBtn" class="btn-primary">Empezar el recorrido por los 5 años ↓</a>
+    </div>
+  </section>
+
+  <main class="container" id="recorrido">
+    <div class="section-title">
+      <h2>Nuestro recorrido</h2>
+      <p class="status-note" id="storageStatus">Guardado local: IndexedDB (fotos comprimidas) + respaldo JSON para Google Sites.</p>
+    </div>
+    <div id="yearsContainer"></div>
+  </main>
+
+  <section class="container" id="qr">
+    <div class="qr-box">
+      <div>
+        <p class="eyebrow" style="margin-bottom:0.4rem;">Compartir por QR</p>
+        <h2 style="font-size:2.1rem; color:var(--accent); margin-bottom:0.6rem;">Abrila desde el celu</h2>
+        <p style="color:var(--muted); margin-bottom:1rem; font-size:0.95rem;">Pegá el enlace público de tu sitio para generar y descargar el QR.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <input type="url" id="qrUrlInput" placeholder="https://sites.google.com/..." style="flex:1; min-width:220px;" />
+          <button type="button" id="generateQrBtn">Generar QR</button>
+          <button type="button" id="downloadQrBtn">Descargar PNG</button>
+        </div>
+      </div>
+      <div class="qr-canvas-wrap" id="qrContainer"></div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Feliz aniversario, mi Corchín</h2>
+    <p>Por muchos 25 de diciembre a las 3 AM más juntos.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Foto ampliada" />
+  </div>
+
+  <script>
+    const META_KEY = 'corchin_sites_meta_v1';
+    const DB_NAME = 'corchin_photos_db';
+    const STORE_NAME = 'photos';
+
+    const DEFAULT_LETTER = `Mi querido Corchín, otro añito más juntos, ¿quién lo pudiera pensar?...
+
+5 años que, como te lo dije, han representado casi un cuarto de vida teniéndote. Un cuarto de vida que me dio muchísimas alegrías, experiencias, aprendizajes y, lo más importante, apoyo y amor incondicional.
+
+Ya te lo he dicho muchas veces, pero siempre te destaco que no sería lo que soy hoy si no estuvieras vos. Tu energía, tu forma de disfrutar cada minuto de vida, tu cariño hacia las personas que querés, tu motivación, tu disciplina, tu resplandor en cada momento del día, me llevaron a que busque de alguna forma devolverte y darte más todo lo que merecés y hacés por vos y, sobre todo, por nosotros, tus seres queridos.
+
+Cada día con vos fui aprendiendo más, de cómo los pequeños detalles son de un gran impacto en la vida de los demás, de que cuando ves que las cosas no te salen, todo es un simple pensamiento del tamaño de una hormiguita cuando mirás para atrás y ves todo lo conseguido, de no limitarse a hacer nada, que todo lo que nos propongamos nos va a salir.
+
+Son infinitas las cosas que te puedo resaltar que me hiciste verlas de otro lado y mejorarlas, y todavía seguir mejorándolas mucho más... Muchas, en serio.
+
+Nos veo a los dos y veo que crecimos muchísimo en cuanto a personalidad y físico. Podemos haber crecido los dos, pero yo todavía sigo siendo ese adolescente que sigue loco por esos ojos verdes penetrantes, ese color de piel atrapante y un cuerpo que parece tallado a mano, que jamás nadie pudiera haberlo hecho, de todas las perfecciones que tiene. Podría seguir más baboso, ya lo sabés jajaja.
+
+Esto fue resumido, porque ahora sí me gustaría mostrarte un recorrido de lo que hemos vivido, resaltándote cómo impactó en mí cada momento vivido con vos.`;
+
+    const DEFAULT_YEARS = [
+      {
+        label: 'Año 1 · 2021 – 2022',
+        title: 'Donde empezó todo',
+        text: 'El primer añito, totalmente nuevos en esto del amor, pero con las cosas totalmente claras. Encontramos el momento justo para empezar (como me frenaste esa vez que te lo dije y me dijiste que espere, jajaja). Un año en el que tuvimos un año muy movido, nuestra promo y miles de metas cada uno, donde estuvimos aferrados uno al otro para llevarlo de la mejor forma, dándome cuenta de que había elegido bien a la persona que iba a ser feliz si yo estaba feliz.',
+        photos: [
+          { caption: 'El comienzo de todo', src: '' },
+          { caption: 'Nuestras caras de pubertos', src: '' },
+          { caption: 'Tu egreso, tu noche', src: '' }
+        ]
+      },
+      {
+        label: 'Año 2 · 2022 – 2023',
+        title: 'Segundo año',
+        text: 'Seguíamos viviendo experiencias y conociéndonos. Este año fue muy importante para nosotros, empezábamos un nuevo mundo, la vida universitaria, sumada a todas nuestras otras metas. Sin vos, este año hubiese sido mucho más duro de lo que fue. Gracias por bajarme a tierra cada vez que lo necesitaba, por escucharme y por acompañarme en cada paso que daba.',
+        photos: [
+          { caption: 'Comienzo en el viaje de egresados', src: '' },
+          { caption: 'Tu compañía siempre estaba en...', src: '' },
+          { caption: 'Muchoo amor', src: '' }
+        ]
+      },
+      {
+        label: 'Año 3 · 2023 – 2024',
+        title: 'Tercer año',
+        text: 'En nuestro tercer año ya estábamos madurando, con el temor de ya ser adultos, conociendo nuevos destinos, haciendo deporte juntos y disfrutando de cada tiempo libre que teníamos para compartir. Qué lindo fue seguir creciendo con vos y descubriendo tantas cosas juntos.',
+        photos: [
+          { caption: 'Sierras (ya sé que te debo el viaje)', src: '' },
+          { caption: 'Más beboteo...', src: '' },
+          { caption: 'Modo Sport activado', src: '' }
+        ]
+      },
+      {
+        label: 'Año 4 · 2024 – 2025',
+        title: 'Cuarto año',
+        text: 'Nuestro cuarto año fue muy duro para mí en lo personal, ya que había dejado una de las otras cosas más importantes de mi vida, el fútbol. Pero, gracias a tu hiperactividad y a tu energía, pude seguir estando en movimiento, haciendo mucho deporte juntos y suavizando un poquito esa transición. Seguíamos madurando todavía más, respetando nuestras ocupaciones, pero dándonos esa dosis de amor que nos recargaba para seguir adelante. Otro año que, sin vos, no hubiese sido el que fue.',
+        photos: [
+          { caption: 'Carrerita', src: '' },
+          { caption: 'Egresoo', src: '' },
+          { caption: 'La mejor', src: '' }
+        ]
+      },
+      {
+        label: 'Año 5 · 2025 – 2026',
+        title: 'Quinto año',
+        text: 'Y llegamos a nuestro quinto año, con unas vacaciones juntos que me hicieron dar cuenta una vez más de lo lindo que es compartir la vida con vos. Apoyándonos cada vez más en nuestros desafíos, festejando los logros del otro como propios y estando ahí cuando las cosas no salían como esperábamos. Cada vez más compañeros, más maduros y con más ganas de seguir construyendo juntos todo lo que nos propongamos. Qué lindo es mirar para atrás y ver todo lo que crecimos, pero qué lindo es también mirar para adelante y saber que te tengo a vos.',
+        photos: [
+          { caption: 'Monte Hermoso 2026', src: '' },
+          { caption: 'Bautismo Josefina y Amadeo', src: '' },
+          { caption: 'El prime se sigue acercando...', src: '' }
+        ]
+      }
+    ];
+
+    function cloneDefaultYears() {
+      return DEFAULT_YEARS.map(y => ({
+        label: y.label,
+        title: y.title,
+        text: y.text,
+        photos: y.photos.map(p => ({ caption: p.caption, src: p.src }))
+      }));
+    }
+
+    let state = { theme: 'berenjena', letter: DEFAULT_LETTER, years: cloneDefaultYears(), qrUrl: '' };
+    const editingYears = new Set();
+    let dbPromise = null;
+
+    function openDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+            req.result.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return dbPromise;
+    }
+
+    async function idbSet(key, val) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch { return false; }
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || '');
+          req.onerror = () => resolve('');
+        });
+      } catch { return ''; }
+    }
+
+    async function idbClear() {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch { return false; }
+    }
+
+    function saveMetaOnly() {
+      const compactYears = state.years.map((y, yIdx) => ({
+        label: y.label,
+        title: y.title,
+        text: y.text,
+        photos: y.photos.map((p, pIdx) => ({
+          caption: p.caption,
+          key: `y${yIdx}_p${pIdx}`,
+          url: /^https?:\/\//i.test(p.src || '') ? p.src : ''
+        }))
+      }));
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify({
+          theme: state.theme,
+          letter: state.letter,
+          qrUrl: state.qrUrl,
+          years: compactYears
+        }));
+      } catch {}
+    }
+
+    async function loadAllState() {
+      try {
+        const raw = localStorage.getItem(META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.theme = parsed.theme || 'berenjena';
+          state.letter = parsed.letter || DEFAULT_LETTER;
+          state.qrUrl = parsed.qrUrl || '';
+          if (Array.isArray(parsed.years) && parsed.years.length === 5) {
+            state.years = await Promise.all(parsed.years.map(async (y, yIdx) => ({
+              label: y.label,
+              title: y.title,
+              text: y.text,
+              photos: await Promise.all((y.photos || []).map(async (p, pIdx) => {
+                if (p.url) return { caption: p.caption || '', src: p.url };
+                const stored = await idbGet(p.key || `y${yIdx}_p${pIdx}`);
+                return { caption: p.caption || '', src: stored || '' };
+              }))
+            })));
+          }
+        }
+      } catch {}
+    }
+
+    function compressFile(file, maxSide = 1100, quality = 0.76) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute('data-theme', theme);
+      document.getElementById('themeSelect').value = theme;
+      saveMetaOnly();
+    }
+
+    function renderLetter() {
+      const display = document.getElementById('letterDisplay');
+      const paragraphs = state.letter.split(/\n\s*\n/).filter(Boolean);
+      display.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('');
+      document.getElementById('letterTextarea').value = state.letter;
+    }
+
+    function renderYears() {
+      const container = document.getElementById('yearsContainer');
+      container.innerHTML = '';
+
+      state.years.forEach((yr, yIdx) => {
+        const isEditing = editingYears.has(yIdx);
+        const block = document.createElement('section');
+        block.className = 'year-block';
+        block.innerHTML = `
+          <div class="card-head">
+            <div>
+              <p class="year-label">${escapeHtml(yr.label)}</p>
+              <h3>${escapeHtml(yr.title)}</h3>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="btn-ghost add-photo-btn">+ Agregar foto</button>
+              <button type="button" class="btn-ghost edit-year-btn">${isEditing ? 'Cerrar edición' : 'Editar textos'}</button>
+            </div>
+          </div>
+          <p class="year-text">${escapeHtml(yr.text)}</p>
+          <div class="edit-panel ${isEditing ? 'open' : ''}">
+            <div class="edit-grid">
+              <input type="text" class="year-label-input" value="${escapeHtml(yr.label)}" />
+              <input type="text" class="year-title-input" value="${escapeHtml(yr.title)}" />
+              <textarea class="year-text-input">${escapeHtml(yr.text)}</textarea>
+            </div>
+            <button type="button" class="btn-primary save-year-btn">Guardar año</button>
+          </div>
+          <div class="gallery"></div>
+        `;
+
+        block.querySelector('.edit-year-btn').addEventListener('click', () => {
+          if (editingYears.has(yIdx)) editingYears.delete(yIdx); else editingYears.add(yIdx);
+          renderYears();
+        });
+
+        block.querySelector('.save-year-btn').addEventListener('click', () => {
+          state.years[yIdx].label = block.querySelector('.year-label-input').value;
+          state.years[yIdx].title = block.querySelector('.year-title-input').value;
+          state.years[yIdx].text = block.querySelector('.year-text-input').value;
+          editingYears.delete(yIdx);
+          saveMetaOnly();
+          renderYears();
+        });
+
+        block.querySelector('.add-photo-btn').addEventListener('click', () => {
+          state.years[yIdx].photos.push({ caption: `Recuerdo ${state.years[yIdx].photos.length + 1}`, src: '' });
+          saveMetaOnly();
+          renderYears();
+        });
+
+        const gallery = block.querySelector('.gallery');
+        yr.photos.forEach((photo, pIdx) => {
+          const card = document.createElement('figure');
+          card.className = 'photo-card';
+          card.innerHTML = `
+            <div class="photo-slot" title="Clic para ampliar">
+              ${photo.src ? `<img src="${photo.src}" alt="${escapeHtml(photo.caption || 'Foto')}" />` : `<div class="photo-placeholder">Subí la foto ${pIdx + 1} de este año</div>`}
+            </div>
+            <input type="text" class="photo-caption" value="${escapeHtml(photo.caption || '')}" placeholder="Pie de foto..." />
+            <div class="photo-actions">
+              <label class="upload-label">Elegir foto<input type="file" accept="image/*" /></label>
+              <div style="display:flex; gap:0.35rem;">
+                ${photo.src ? `<button type="button" class="remove-photo" style="padding:0.3rem 0.55rem;font-size:0.76rem;">Quitar</button>` : ''}
+                ${yr.photos.length > 1 ? `<button type="button" class="delete-card" style="padding:0.3rem 0.55rem;font-size:0.76rem;">Borrar</button>` : ''}
+              </div>
+            </div>
+          `;
+
+          if (photo.src) {
+            card.querySelector('.photo-slot').addEventListener('click', () => {
+              document.getElementById('lightboxImg').src = photo.src;
+              document.getElementById('lightbox').classList.add('open');
+            });
+          }
+
+          const capInput = card.querySelector('.photo-caption');
+          capInput.addEventListener('input', () => {
+            state.years[yIdx].photos[pIdx].caption = capInput.value;
+            saveMetaOnly();
+          });
+
+          card.querySelector('input[type="file"]').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const compressed = await compressFile(file);
+            state.years[yIdx].photos[pIdx].src = compressed;
+            await idbSet(`y${yIdx}_p${pIdx}`, compressed);
+            saveMetaOnly();
+            renderYears();
+          });
+
+          const rem = card.querySelector('.remove-photo');
+          if (rem) {
+            rem.addEventListener('click', async () => {
+              state.years[yIdx].photos[pIdx].src = '';
+              await idbSet(`y${yIdx}_p${pIdx}`, '');
+              saveMetaOnly();
+              renderYears();
+            });
+          }
+
+          const del = card.querySelector('.delete-card');
+          if (del) {
+            del.addEventListener('click', () => {
+              state.years[yIdx].photos.splice(pIdx, 1);
+              saveMetaOnly();
+              renderYears();
+            });
+          }
+
+          gallery.appendChild(card);
+        });
+        container.appendChild(block);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const startDate = new Date('2021-12-25T03:00:00-03:00');
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - startDate.getTime());
+      document.getElementById('days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    function renderQr(url) {
+      const wrap = document.getElementById('qrContainer');
+      wrap.innerHTML = '';
+      new QRCode(wrap, {
+        text: (url || '').trim() || window.location.href,
+        width: 196,
+        height: 196,
+        colorDark: '#1b111d',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function toggleLetterPanel() { document.getElementById('letterEditPanel').classList.toggle('open'); }
+
+    document.getElementById('goRecorridoBtn').addEventListener('click', (e) => {
+      const t = document.getElementById('recorrido');
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('themeSelect').addEventListener('change', (e) => applyTheme(e.target.value));
+    document.getElementById('toggleLetterEdit').addEventListener('click', toggleLetterPanel);
+    document.getElementById('toggleLetterEditInline').addEventListener('click', toggleLetterPanel);
+    document.getElementById('saveLetterBtn').addEventListener('click', () => {
+      state.letter = document.getElementById('letterTextarea').value;
+      saveMetaOnly();
+      renderLetter();
+      document.getElementById('letterEditPanel').classList.remove('open');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'aniversario-corchin-backup.json';
+      a.click();
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = {
+          theme: parsed.theme || 'berenjena',
+          letter: parsed.letter || DEFAULT_LETTER,
+          years: Array.isArray(parsed.years) && parsed.years.length === 5 ? parsed.years : cloneDefaultYears(),
+          qrUrl: parsed.qrUrl || ''
+        };
+        for (let y = 0; y < state.years.length; y++) {
+          for (let p = 0; p < state.years[y].photos.length; p++) {
+            const src = state.years[y].photos[p].src || '';
+            if (src.startsWith('data:')) await idbSet(`y${y}_p${p}`, src);
+          }
+        }
+        saveMetaOnly();
+        applyTheme(state.theme);
+        renderLetter();
+        renderYears();
+        document.getElementById('qrUrlInput').value = state.qrUrl || '';
+        renderQr(state.qrUrl);
+      } catch {}
+    });
+
+    document.getElementById('resetData').addEventListener('click', async () => {
+      localStorage.removeItem(META_KEY);
+      await idbClear();
+      editingYears.clear();
+      state = { theme: 'berenjena', letter: DEFAULT_LETTER, years: cloneDefaultYears(), qrUrl: '' };
+      applyTheme(state.theme);
+      renderLetter();
+      renderYears();
+      document.getElementById('qrUrlInput').value = '';
+      renderQr('');
+    });
+
+    document.getElementById('generateQrBtn').addEventListener('click', () => {
+      state.qrUrl = document.getElementById('qrUrlInput').value.trim();
+      saveMetaOnly();
+      renderQr(state.qrUrl);
+    });
+
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const img = document.querySelector('#qrContainer img');
+      const canvas = document.querySelector('#qrContainer canvas');
+      const src = img ? img.src : (canvas ? canvas.toDataURL('image/png') : '');
+      if (!src) return;
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = 'qr-aniversario-corchin.png';
+      a.click();
+    });
+
+    (async () => {
+      await loadAllState();
+      applyTheme(state.theme);
+      renderLetter();
+      renderYears();
+      document.getElementById('qrUrlInput').value = state.qrUrl || '';
+      renderQr(state.qrUrl);
+      updateCounter();
+      setInterval(updateCounter, 1000);
+    })();
+  </script>
+</body>
+</html>
